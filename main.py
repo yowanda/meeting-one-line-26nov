@@ -20,6 +20,12 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read-back validation: confirm what was written is exactly the line
+    # and within the 1-200 character gate.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "entry.txt content mismatch"
+    assert 1 <= len(written) <= 200, "entry.txt length outside 1-200 gate"
 
 
 if __name__ == "__main__":
